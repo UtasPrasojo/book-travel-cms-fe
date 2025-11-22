@@ -4,22 +4,22 @@
       class="hidden md:flex w-1/2 items-center justify-center bg-gradient-to-b from-blue-500 to-blue-700 rounded-3xl shadow-lg m-6 overflow-hidden"
     >
       <img
-        src="@/assets/image/Image.png"
+        src="@/assets/image/bus.jpeg"
         alt="Login Image"
         class="w-full h-full object-cover"
       />
     </div>
     <div class="w-full md:w-1/2 flex flex-col justify-start px-10">
-      <div class="w-full flex justify-end mb-16 mt-6">
+      <!-- <div class="w-full flex justify-end mb-16 mt-6">
         <img
           src="@/assets/image/MASPOS.png"
           alt="Logo MASPOS"
           class="w-30 h-auto object-contain"
         />
-      </div>
-      <div class="mx-auto w-full mt-32">
+      </div> -->
+      <div class="mx-auto w-full mt-64">
         <h1 class="text-3xl font-bold text-gray-800 mb-2">
-          Selamat Datang di <span class="text-blue-600">MASPOS</span>
+          Selamat Datang di <span class="text-blue-600">TransKlaten</span>
         </h1>
         <p class="text-gray-600 mb-8 w-full">
           Masuk untuk mengelola bisnis Anda dengan mudah dan efisien. MASPOS
@@ -27,15 +27,30 @@
           sehari-hari¸
         </p>
 
-        <a-form layout="vertical" @submit.prevent="login" ref="loginForm" :model="formData">
-          <a-form-item name="email" label="Email" :rules="[{ required: true, message: 'Please input your Email!' }]">
+        <a-form
+          layout="vertical"
+          @submit.prevent="login"
+          ref="loginForm"
+          :model="formData"
+        >
+          <a-form-item
+            name="email"
+            label="Email"
+            :rules="[{ required: true, message: 'Please input your Email!' }]"
+          >
             <a-input
               v-model:value="formData.email"
               size="large"
               placeholder="Email"
             />
           </a-form-item>
-          <a-form-item name="password" label="Password" :rules="[{ required: true, message: 'Please input your Password!' }]">
+          <a-form-item
+            name="password"
+            label="Password"
+            :rules="[
+              { required: true, message: 'Please input your Password!' },
+            ]"
+          >
             <a-input-password
               v-model:value="formData.password"
               size="large"
@@ -84,8 +99,6 @@ const login = async () => {
     loading.value = false;
   }
 };
-
-
 </script>
 
 <style scoped>

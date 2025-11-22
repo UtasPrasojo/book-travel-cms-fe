@@ -17,7 +17,7 @@ const search = ref("");
 const selectedCategory = ref(null);
 const isLoading = ref(true);
 
-const cartItems = ref([]); 
+const cartItems = ref([]);
 const showCartPopover = ref(false);
 
 const products = computed(() => productStore.products || []);
@@ -34,8 +34,6 @@ onMounted(async () => {
 const goToAddCategory = () => router.push("/add-category");
 const goToAddProduct = () => router.push("/add-product");
 const goToCartView = () => router.push("/cart-view");
-
-
 
 const totalCartPrice = computed(() =>
   cartItems.value.reduce((acc, item) => acc + item.price * item.qty, 0)
@@ -66,6 +64,10 @@ const addToCart = (product) => {
   message.success(`${product.name} ditambahkan ke keranjang`);
 };
 
+const goToHistory = () => {
+  router.push("/history")
+}
+
 const deleteProduct = (id) => {
   Modal.confirm({
     title: "Konfirmasi Hapus",
@@ -91,18 +93,9 @@ const deleteProduct = (id) => {
     <div
       class="flex justify-between items-center bg-white rounded-2xl shadow p-4 mb-6"
     >
-      <h1 class="text-2xl font-bold text-blue-600">MASPOS</h1>
+      <h1 class="text-2xl font-bold text-blue-600">Transklaten</h1>
 
       <div class="flex items-center gap-2">
-        <a-button type="primary" @click="goToAddCategory"
-          >+ Tambah Kategori</a-button
-        >
-
-        <a-button type="primary" @click="goToAddProduct" ghost
-          >+ Tambah Produk</a-button
-        >
-
-        <!-- 🛒 Tombol keranjang dengan popover -->
         <a-popover
           v-model:open="showCartPopover"
           placement="bottomRight"
@@ -192,6 +185,9 @@ const deleteProduct = (id) => {
           />
           <template #overlay>
             <a-menu>
+               <a-menu-item key="history" @click="goToHistory">
+                Riwayat Pemesanan
+              </a-menu-item>
               <a-menu-item key="logout" @click="handleLogout">
                 Logout
               </a-menu-item>
@@ -206,7 +202,7 @@ const deleteProduct = (id) => {
       <div class="relative">
         <a-input-search
           v-model:value="search"
-          placeholder="Cari nama produk..."
+          placeholder="Cari Tujuan Anda.."
           class="max-w-xs"
           allow-clear
         />

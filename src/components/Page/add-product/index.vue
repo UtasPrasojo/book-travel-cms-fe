@@ -85,7 +85,6 @@ const handleSubmit = async () => {
   }
 };
 
-// Cancel form
 const handleCancel = () => {
   formState.name = "";
   formState.price = null;

@@ -39,7 +39,7 @@ const goToPayment = () => {
     <div
       class="flex justify-between items-center bg-white rounded-2xl shadow p-4 mb-6"
     >
-      <h1 class="text-2xl font-bold text-blue-600">MASPOS</h1>
+      <h1 class="text-2xl font-bold text-blue-600">TransKlaten</h1>
 
       <div class="flex items-center gap-3">
         <a-button type="primary" size="large" @click="goToAddCategory">+ Tambah Kategori</a-button>
